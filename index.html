@@ -74,9 +74,30 @@
         .arrow-transition {
             transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
+
+        /* Easter Egg: Famous Soria Character Animations */
+        @keyframes walk-bob {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .walking-bob {
+            animation: walk-bob 0.7s infinite ease-in-out;
+        }
+
+        @keyframes umbrella-wave {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(5deg); }
+        }
+        .umbrella-swing {
+            animation: umbrella-wave 1.4s infinite ease-in-out;
+            transform-origin: 68px 50px;
+        }
     </style>
 </head>
 <body class="text-white min-h-screen flex flex-col justify-between p-4 overflow-x-hidden">
+
+    <!-- Floating Easter Egg character container -->
+    <div id="sorian-character" class="hidden"></div>
 
     <!-- Top: Countdown Section -->
     <header class="w-full max-w-md mx-auto mt-2">
@@ -133,10 +154,23 @@
 
             <!-- Compass arrow container -->
             <div id="arrow-container" class="absolute w-48 h-48 flex items-center justify-center arrow-transition">
-                <!-- SVG Navigation Arrow pointing North initially -->
+                <!-- SVG resembling "los pinchos" of Soria's La Saca gate -->
                 <svg viewBox="0 0 100 100" class="w-28 h-28 pulse-glow text-red-500 fill-current">
-                    <!-- Advanced GPS-style arrow -->
-                    <path d="M50,10 L85,85 L50,68 L15,85 Z" />
+                    <path fill-rule="evenodd" d="M 50,5 
+                             L 57,21 
+                             C 57,21 73,26 73,46 
+                             C 73,62 55,64 55,65 
+                             L 55,95 
+                             L 45,95 
+                             L 45,65 
+                             C 45,64 27,62 27,46 
+                             C 27,26 43,21 43,21 
+                             Z 
+                             M 50,30 
+                             C 59,30 62,37 62,46 
+                             C 62,55 59,61 50,61 
+                             C 41,61 38,55 38,46 
+                             C 38,37 41,30 50,30 Z" />
                 </svg>
             </div>
 
@@ -454,6 +488,317 @@
                 setTimeout(() => permissionCard.remove(), 500);
             }, 800);
         }
+
+        // --- Easter Egg: El Personaje de La Saca ---
+        function getCharacterHTML(isWalking) {
+            const bobClass = isWalking ? 'walking-bob' : '';
+            return `
+                <div class="${bobClass} w-24 h-28 relative">
+                    <svg viewBox="0 0 110 120" width="96" height="112" class="drop-shadow-xl">
+                        <!-- Umbrella Group -->
+                        <g class="umbrella-swing">
+                            <!-- Umbrella pole -->
+                            <line x1="68" y1="20" x2="68" y2="85" stroke="#4b5563" stroke-width="2.5" stroke-linecap="round" />
+                            <path d="M 68,85 C 68,89 65,91 62,91" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linecap="round" />
+                            
+                            <!-- Umbrella Canopy (Orange & White Panels) -->
+                            <path d="M 25,30 C 25,2 105,2 105,30 C 93,30 92,26 85,26 C 78,26 77,30 65,30 C 53,30 52,26 45,26 C 38,26 37,30 25,30 Z" fill="#f97316" stroke="#ea580c" stroke-width="1.5" />
+                            <path d="M 65,6 C 65,1 65,1 65,6" stroke="#4b5563" stroke-width="3" stroke-linecap="round" />
+                            
+                            <!-- White panels of Peña La Ilusión umbrella -->
+                            <path d="M 65,6 Q 85,18 85,26" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.7" />
+                            <path d="M 65,6 Q 45,18 45,26" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.7" />
+                            <circle cx="65" cy="5" r="2" fill="#d1d5db" />
+                        </g>
+
+                        <!-- Body & Head -->
+                        <g>
+                            <!-- Body (Sanjuán white clothes + Orange vest) -->
+                            <!-- White shirt -->
+                            <path d="M 35,90 L 65,90 L 65,120 L 35,120 Z" fill="#ffffff" />
+                            <!-- Orange Vest of Peña La Ilusión -->
+                            <path d="M 35,90 L 46,90 L 43,120 L 35,120 Z" fill="#ea580c" />
+                            <path d="M 65,90 L 54,90 L 57,120 L 65,120 Z" fill="#ea580c" />
+                            <!-- White neck scarf (pañuelo de San Juan) -->
+                            <path d="M 45,88 L 55,88 L 50,96 Z" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" />
+
+                            <!-- Head -->
+                            <!-- Mohawk (Cresta naranja) -->
+                            <path d="M 46,55 Q 50,32 52,47 Q 54,38 55,49 Q 56,40 57,55 Z" fill="#f97316" />
+                            <circle cx="50" cy="40" r="3" fill="#f97316" />
+                            
+                            <!-- Face -->
+                            <circle cx="50" cy="70" r="14" fill="#fdba74" />
+                            <!-- Beard -->
+                            <path d="M 37,70 C 37,85 63,85 63,70 C 63,74 37,74 37,70" fill="#374151" opacity="0.9" />
+                            <!-- Sunglasses -->
+                            <rect x="40" y="65" width="8" height="6" rx="3" fill="#111827" stroke="#fbbf24" stroke-width="1" />
+                            <rect x="52" y="65" width="8" height="6" rx="3" fill="#111827" stroke="#fbbf24" stroke-width="1" />
+                            <line x1="48" y1="67" x2="52" y2="67" stroke="#fbbf24" stroke-width="1" />
+                            <!-- Hair details -->
+                            <path d="M 38,62 C 40,55 60,55 62,62 Z" fill="#1f2937" />
+                        </g>
+                    </svg>
+                </div>
+            `;
+        }
+
+        // --- Easter Egg 2: El Toro Bravo de La Saca ---
+        function getBullHTML(isWalking) {
+            const bobClass = isWalking ? 'walking-bob' : '';
+            return `
+                <div class="${bobClass} w-24 h-28 relative">
+                    <svg viewBox="0 0 110 120" width="96" height="112" class="drop-shadow-xl">
+                        <!-- Horns (Astas) -->
+                        <path d="M 32,50 C 18,50 14,35 22,25 C 24,22 28,26 28,26 C 22,34 26,44 34,44 Z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5" />
+                        <path d="M 78,50 C 92,50 96,35 88,25 C 86,22 82,26 82,26 C 88,34 84,44 76,44 Z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5" />
+
+                        <!-- Body (Dark, powerful shoulders) -->
+                        <path d="M 25,95 L 85,95 L 80,120 L 30,120 Z" fill="#1f2937" />
+                        
+                        <!-- White Scarf around neck (Pañuelo de San Juan) -->
+                        <path d="M 40,93 L 70,93 L 55,108 Z" fill="#ffffff" />
+                        <path d="M 38,93 C 35,93 33,96 35,99 L 42,106" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+
+                        <!-- Head -->
+                        <rect x="34" y="44" width="42" height="50" rx="21" fill="#111827" />
+                        
+                        <!-- Snout (Morro) -->
+                        <ellipse cx="55" cy="80" rx="16" ry="10" fill="#374151" />
+                        <!-- Nostrils -->
+                        <circle cx="49" cy="80" r="2.5" fill="#111827" />
+                        <circle cx="61" cy="80" r="2.5" fill="#111827" />
+                        
+                        <!-- Eyes -->
+                        <circle cx="45" cy="60" r="4" fill="#ffffff" />
+                        <circle cx="45" cy="60" r="2" fill="#111827" />
+                        <!-- Angry eyebrow -->
+                        <path d="M 40,54 L 51,58" stroke="#ea580c" stroke-width="2" stroke-linecap="round" />
+                        
+                        <circle cx="65" cy="60" r="4" fill="#ffffff" />
+                        <circle cx="65" cy="60" r="2" fill="#111827" />
+                        <path d="M 70,54 L 59,58" stroke="#ea580c" stroke-width="2" stroke-linecap="round" />
+
+                        <!-- Ears -->
+                        <path d="M 34,50 Q 20,55 24,62 Q 32,58 34,55 Z" fill="#111827" />
+                        <path d="M 76,50 Q 90,55 86,62 Q 78,58 76,55 Z" fill="#111827" />
+                    </svg>
+                </div>
+            `;
+        }
+
+        // --- Easter Egg 3: La Sanjuanera de la bota de vino ---
+        function getWomanHTML(isWalking) {
+            const bobClass = isWalking ? 'walking-bob' : '';
+            return `
+                <div class="${bobClass} w-24 h-28 relative">
+                    <svg viewBox="0 0 110 120" width="96" height="112" class="drop-shadow-xl">
+                        <!-- Long Hair Back -->
+                        <path d="M 32,60 C 26,75 24,95 35,108 C 38,98 42,80 42,70 Z" fill="#4a3728" />
+                        <path d="M 68,60 C 74,75 76,95 65,108 C 62,98 58,80 58,70 Z" fill="#4a3728" />
+
+                        <!-- Body (Sanjuanera white clothes + Orange vest) -->
+                        <!-- White shirt -->
+                        <path d="M 35,90 L 65,90 L 65,120 L 35,120 Z" fill="#ffffff" />
+                        <!-- Orange Vest of Peña La Ilusión -->
+                        <path d="M 35,90 L 46,90 L 43,120 L 35,120 Z" fill="#ea580c" />
+                        <path d="M 65,90 L 54,90 L 57,120 L 65,120 Z" fill="#ea580c" />
+                        <!-- White neck scarf (pañuelo de San Juan) -->
+                        <path d="M 45,88 L 55,88 L 50,96 Z" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" />
+
+                        <!-- Head & Face (Tilted back to drink) -->
+                        <circle cx="50" cy="65" r="14" fill="#fdba74" />
+                        
+                        <!-- Hair Front/Fringe -->
+                        <path d="M 36,62 C 38,50 62,50 64,62 C 60,54 40,54 36,62 Z" fill="#4a3728" />
+                        <!-- Ponytail / Hair bun -->
+                        <circle cx="65" cy="65" r="5" fill="#4a3728" />
+                        <path d="M 65,68 C 68,78 72,84 75,90 C 70,86 66,78 65,68 Z" fill="#4a3728" />
+
+                        <!-- Nose (pointing up/left) -->
+                        <polygon points="41,61 35,63 41,67" fill="#fdba74" />
+                        <!-- Eye (closed in pleasure) -->
+                        <path d="M 48,58 Q 51,55 54,58" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" />
+                        <!-- Mouth (open to receive wine) -->
+                        <ellipse cx="44" cy="69" rx="3.5" ry="5" fill="#500724" stroke="#fdba74" stroke-width="1" />
+
+                        <!-- Tilted Bota de vino (Leather bottle) -->
+                        <!-- Strap -->
+                        <path d="M 64,44 Q 72,58 84,48" fill="none" stroke="#ef4444" stroke-width="1" />
+                        <!-- Body of bota -->
+                        <path d="M 62,42 C 58,35 68,22 78,28 C 88,34 92,50 82,54 C 72,58 64,48 62,42 Z" fill="#78350f" stroke="#451a03" stroke-width="1" />
+                        <!-- Nozzle (Brocal) -->
+                        <path d="M 62,42 L 57,38 L 54,41 L 59,45 Z" fill="#111827" />
+
+                        <!-- Red wine stream (Chorro de vino tinto!) -->
+                        <path d="M 55,39 Q 48,44 44,65" fill="none" stroke="#be123c" stroke-width="2" stroke-linecap="round" />
+                        <!-- Drops -->
+                        <circle cx="44" cy="61" r="1.2" fill="#be123c" />
+                        <circle cx="45" cy="53" r="1" fill="#be123c" />
+
+                        <!-- Arms holding bota -->
+                        <!-- Left arm holding nozzle -->
+                        <path d="M 36,92 Q 48,82 56,46" fill="none" stroke="#fdba74" stroke-width="4" stroke-linecap="round" />
+                        <!-- Right arm holding bota bottom -->
+                        <path d="M 64,92 Q 80,84 80,54" fill="none" stroke="#fdba74" stroke-width="4" stroke-linecap="round" />
+                    </svg>
+                </div>
+            `;
+        }
+
+        // --- Easter Egg 4: El Dulzainero de La Saca ---
+        function getMusicianHTML(isWalking) {
+            const bobClass = isWalking ? 'walking-bob' : '';
+            return `
+                <div class="${bobClass} w-24 h-28 relative">
+                    <svg viewBox="0 0 110 120" width="96" height="112" class="drop-shadow-xl">
+                        <!-- Body (Sanjuanera white clothes + Orange vest) -->
+                        <!-- White shirt -->
+                        <path d="M 35,90 L 65,90 L 65,120 L 35,120 Z" fill="#ffffff" />
+                        <!-- Orange Vest of Peña La Ilusión -->
+                        <path d="M 35,90 L 46,90 L 43,120 L 35,120 Z" fill="#ea580c" />
+                        <path d="M 65,90 L 54,90 L 57,120 L 65,120 Z" fill="#ea580c" />
+                        <!-- White neck scarf (pañuelo de San Juan) -->
+                        <path d="M 45,88 L 55,88 L 50,96 Z" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" />
+
+                        <!-- Head & Face (Profile playing dulzaina to the left) -->
+                        <circle cx="53" cy="66" r="13" fill="#fdba74" />
+                        <!-- Puffed cheek -->
+                        <ellipse cx="45" cy="69" rx="6" ry="5" fill="#fdba74" />
+                        <!-- Short Black Hair -->
+                        <path d="M 46,55 C 50,48 64,52 65,63 C 66,70 60,65 59,57 C 54,54 48,58 46,55 Z" fill="#1f2937" />
+                        <!-- Closed eye in focus -->
+                        <path d="M 50,60 Q 53,58 55,61" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="round" />
+
+                        <!-- Tilted Dulzaina (traditional wooden oboe) -->
+                        <!-- Wooden body -->
+                        <path d="M 46,68 L 22,46 L 19,49 L 43,71 Z" fill="#451a03" stroke="#1c0d02" stroke-width="0.5" />
+                        <!-- Silver Keys -->
+                        <circle cx="39" cy="61" r="1.2" fill="#d1d5db" />
+                        <circle cx="34" cy="56" r="1.2" fill="#d1d5db" />
+                        <circle cx="29" cy="51" r="1.2" fill="#d1d5db" />
+                        <!-- Flared Bell -->
+                        <path d="M 22,46 L 15,38 L 12,41 L 19,49 Z" fill="#78350f" />
+                        <ellipse cx="13.5" cy="39.5" rx="3" ry="1.5" transform="rotate(-40 13.5 39.5)" fill="#111827" />
+
+                        <!-- Arms & Hands holding the instrument -->
+                        <!-- Left arm and hand -->
+                        <path d="M 38,92 Q 32,74 34,58" fill="none" stroke="#fdba74" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="34" cy="58" r="3" fill="#fdba74" />
+                        <!-- Right arm and hand -->
+                        <path d="M 60,92 Q 48,78 39,63" fill="none" stroke="#fdba74" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="39" cy="63" r="3" fill="#fdba74" />
+
+                        <!-- Music Notes floating from the bell! -->
+                        <!-- Note 1 (♫) -->
+                        <path d="M 12,24 L 12,14 L 18,12 L 18,21 M 12,16 L 18,14 M 8,24 A 3,2.5 0 1 1 12,21.5 M 14,21 A 3,2.5 0 1 1 18,18.5" fill="#f59e0b" />
+                        <!-- Note 2 (♪) -->
+                        <path d="M 28,18 L 28,8 L 33,11 M 24,18 A 3,2.5 0 1 1 28,15.5" fill="#ea580c" />
+                    </svg>
+                </div>
+            `;
+        }
+
+        let isCharacterActive = false;
+
+        function spawnSorianCharacter() {
+            if (isCharacterActive) return;
+            isCharacterActive = true;
+
+            const charDiv = document.getElementById('sorian-character');
+            charDiv.classList.remove('hidden');
+
+            // Decide which character to spawn: 0 = Sanjuanero (La Ilusión), 1 = Toro Bravo, 2 = Sanjuanera con bota, 3 = Dulzainero
+            const randChar = Math.floor(Math.random() * 4);
+
+            // Decide animation type: 'peek' (asomarse) or 'walk' (pasearse)
+            const animType = Math.random() > 0.5 ? 'peek' : 'walk';
+
+            if (animType === 'peek') {
+                // Peek out from bottom-left or bottom-right
+                const isLeft = Math.random() > 0.5;
+                const horizontalClass = isLeft ? 'left-8' : 'right-8';
+
+                if (randChar === 0) {
+                    charDiv.innerHTML = getCharacterHTML(false);
+                } else if (randChar === 1) {
+                    charDiv.innerHTML = getBullHTML(false);
+                } else if (randChar === 2) {
+                    charDiv.innerHTML = getWomanHTML(false);
+                } else {
+                    charDiv.innerHTML = getMusicianHTML(false);
+                }
+                
+                charDiv.className = `fixed z-50 w-24 h-28 bottom-0 transition-transform duration-1000 ease-out translate-y-full ${horizontalClass}`;
+
+                // Slide up to peek
+                setTimeout(() => {
+                    charDiv.style.transform = 'translateY(15px)';
+                }, 100);
+
+                // Stay for 5 seconds, then slide down
+                setTimeout(() => {
+                    charDiv.style.transform = 'translateY(100%)';
+                    setTimeout(() => {
+                        charDiv.classList.add('hidden');
+                        charDiv.className = 'hidden';
+                        charDiv.style.transform = '';
+                        isCharacterActive = false;
+                    }, 1000);
+                }, 6000);
+
+            } else {
+                // Walk across the screen from left to right, or right to left
+                const fromLeft = Math.random() > 0.5;
+                
+                if (randChar === 0) {
+                    charDiv.innerHTML = getCharacterHTML(true);
+                } else if (randChar === 1) {
+                    charDiv.innerHTML = getBullHTML(true);
+                } else if (randChar === 2) {
+                    charDiv.innerHTML = getWomanHTML(true);
+                } else {
+                    charDiv.innerHTML = getMusicianHTML(true);
+                }
+
+                if (fromLeft) {
+                    charDiv.className = 'fixed z-50 w-24 h-28 bottom-0 -left-28 transition-all duration-[9000ms] linear';
+                    // Wait a moment, then set target
+                    setTimeout(() => {
+                        charDiv.style.left = '100vw';
+                    }, 100);
+                } else {
+                    charDiv.className = 'fixed z-50 w-24 h-28 bottom-0 -right-28 transition-all duration-[9000ms] linear';
+                    // Mirror the scale for walking the other way
+                    charDiv.style.transform = 'scaleX(-1)';
+                    setTimeout(() => {
+                        charDiv.style.right = '100vw';
+                    }, 100);
+                }
+
+                // Wait for the walking animation to finish, then clean up
+                setTimeout(() => {
+                    charDiv.classList.add('hidden');
+                    charDiv.className = 'hidden';
+                    charDiv.style.left = '';
+                    charDiv.style.right = '';
+                    charDiv.style.transform = '';
+                    isCharacterActive = false;
+                }, 9200);
+            }
+        }
+
+        // Schedule random character spawns every 3 to 7 seconds
+        function scheduleCharacterSpawns() {
+            const randomDelay = Math.random() * (7000 - 3000) + 3000;
+            setTimeout(() => {
+                spawnSorianCharacter();
+                scheduleCharacterSpawns();
+            }, randomDelay);
+        }
+
+        // Start scheduling from page load
+        scheduleCharacterSpawns();
 
         // Attach listener to Master Activation Button
         document.getElementById('enable-btn').addEventListener('click', activateSensors);
